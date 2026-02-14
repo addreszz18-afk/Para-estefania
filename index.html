@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Estefania ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Playfair Display', serif;
+}
+
+/* INTRO */
+#intro{
+    position:fixed;
+    inset:0;
+    background:#f8e8e8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+    transition:opacity 1.5s ease;
+}
+
+#intro video{
+    max-width:90%;
+    max-height:90%;
+    object-fit:contain;
+}
+
+/* CONTENIDO */
+#contenido{
+    display:none;
+    height:100vh;
+    padding:60px;
+    box-sizing:border-box;
+    background: linear-gradient(to right, #f5e6dc, #f8d7da);
+    justify-content:space-between;
+    align-items:center;
+    animation:fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.text{
+    width:45%;
+    color:#4b2e2e;
+}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:48px;
+    font-weight:normal;
+}
+
+.nombre{
+    color:#d6336c;
+}
+
+p{
+    font-size:18px;
+    line-height:1.8;
+}
+
+#contador{
+    margin-top:30px;
+    font-size:22px;
+    font-weight:600;
+}
+
+.video-lado{
+    width:45%;
+    position:relative;
+}
+
+.video-lado video{
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* BOTON SORPRESA */
+#sorpresa{
+    text-align:center;
+    margin-top:40px;
+}
+
+#btnSorpresa, #btnSi{
+    padding:15px 35px;
+    font-size:18px;
+    background:#d6336c;
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#btnSorpresa:hover, #btnSi:hover{
+    background:#a61e4d;
+    transform:scale(1.08);
+}
+
+/* PANTALLA FINAL */
+#final{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ffd6e0,#ffc2d1,#ffb3c6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 1.5s ease;
+    z-index:20;
+    padding:40px;
+}
+
+#final .card{
+    background:rgba(255,255,255,0.9);
+    padding:50px 60px;
+    border-radius:30px;
+    max-width:900px;
+    box-shadow:0 25px 70px rgba(0,0,0,0.25);
+}
+
+#mensajeFinal{
+    font-family:'Cormorant Garamond', serif;
+    font-size:26px;
+    line-height:1.9;
+    color:#5a1e36;
+}
+
+#siempre{
+    margin-top:25px;
+    font-family:'Great Vibes', cursive;
+    font-size:32px;
+    color:#b03060;
+    opacity:0;
+    transition:opacity 2s ease;
+}
+
+/* PANTALLA PROPUESTA */
+#propuesta{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ffe0ec,#ffc2d1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 1.5s ease;
+    z-index:30;
+}
+
+.card-propuesta{
+    background:white;
+    padding:60px 80px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 25px 70px rgba(0,0,0,0.25);
+}
+
+.card-propuesta h2{
+    font-family:'Great Vibes', cursive;
+    font-size:48px;
+    color:#b03060;
+}
+
+/* FOTO FINAL */
+#fotoFinal{
+    position:fixed;
+    inset:0;
+    background:#fff0f6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 1.5s ease;
+    z-index:40;
+}
+
+.card-foto{
+    text-align:center;
+}
+
+.card-foto img{
+    width:350px;
+    border-radius:25px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.3);
+    margin-bottom:25px;
+}
+
+.card-foto p{
+    font-size:28px;
+    font-family:'Cormorant Garamond', serif;
+    color:#5a1e36;
+}
+
+/* ANIMACION CORAZONES */
+@keyframes subir{
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+/* 📱 RESPONSIVE PARA CELULAR */
+@media (max-width: 768px){
+
+    body{
+        overflow:auto;
+    }
+
+    #contenido{
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        padding:30px 20px;
+        height:auto;
+    }
+
+    .text{
+        width:100%;
+    }
+
+    h1{
+        font-size:34px;
+    }
+
+    p{
+        font-size:16px;
+    }
+
+    #contador{
+        font-size:18px;
+    }
+
+    .video-lado{
+        width:100%;
+        margin-top:30px;
+    }
+
+    .video-lado video{
+        border-radius:15px;
+    }
+
+    #btnSorpresa{
+        font-size:16px;
+        padding:12px 25px;
+    }
+
+    #final .card{
+        padding:30px 25px;
+    }
+
+    #mensajeFinal{
+        font-size:20px;
+        line-height:1.6;
+    }
+
+    #siempre{
+        font-size:26px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <video autoplay muted playsinline>
+        <source src="intro.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div id="contenido">
+    <div class="text">
+        <h1>Para mi futura esposa, <span class="nombre">Estefania</span> ❤️</h1>
+        <p>
+        Si pudiera elegir un lugar seguro, sería a tu lado.<br>
+        Desde el 21 de junio de 2025 mi mundo cambió.<br>
+        Cada día contigo confirma que eres la correcta para mí.
+        </p>
+        <div id="contador"></div>
+
+        <div id="sorpresa">
+            <button id="btnSorpresa">Toca aquí… 💖</button>
+        </div>
+    </div>
+
+    <div class="video-lado">
+        <video autoplay muted loop playsinline>
+            <source src="romantico.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div id="final">
+    <div class="card">
+        <div id="mensajeFinal">
+        Mi niña preciosa, Ti Amuuu muchisimo❤️, mucho mas de lo que puedas decir, escribir, pensar e imaginar🤭 eres el amor de mi vida Estefania, eres mi vida entera, eres la mujer con la que me quiero casar y se que algún día lo haremos realidad😍, algún día seremos solo tu, yo y nuestra casita jajaja, quizas me adelanto mucho pero esque enserio quiero una vida a tu lado😘, quiero seguir siendo la razon de esa sonrisa tan hermosa que tienes y que tanto me encanta🥰, ahora que ya nuestras familias saben de lo nuestro solo espero seguir construyendo algo bonito juntos y que nos cuidemos y amemos todita la vida. TE AMOOO MI FUTURA ESPOSAAA!!❤️❤️
+
+        </div>
+        <div id="siempre">Siempre tú y yo 💞</div>
+    </div>
+</div>
+
+<div id="propuesta">
+    <div class="card-propuesta">
+        <h2>Ya casémonos 💍</h2>
+        <button id="btnSi">Sí quieroo 😍</button>
+    </div>
+</div>
+
+<div id="fotoFinal">
+    <div class="card-foto">
+        <img src="nosotros.jpg" alt="Nosotros">
+        <p>Seguro que lo haremos, me encantas ❤️</p>
+    </div>
+</div>
+
+<script>
+const intro = document.getElementById("intro");
+const contenido = document.getElementById("contenido");
+const musica = document.getElementById("musica");
+
+setTimeout(()=>{
+    intro.style.opacity="0";
+    setTimeout(()=>{
+        intro.style.display="none";
+        contenido.style.display="flex";
+        document.body.style.overflow="auto";
+        musica.volume=0;
+        musica.play();
+        let v=0;
+        const fade=setInterval(()=>{
+            if(v<1){ v+=0.02; musica.volume=v; }
+            else clearInterval(fade);
+        },100);
+    },1500);
+},5000);
+
+const fechaInicio = new Date("2025-06-21T00:00:00");
+setInterval(()=>{
+    const ahora=new Date();
+    const d=ahora-fechaInicio;
+    const dias=Math.floor(d/(1000*60*60*24));
+    const horas=Math.floor((d/(1000*60*60))%24);
+    const minutos=Math.floor((d/(1000*60))%60);
+    const segundos=Math.floor((d/1000)%60);
+    document.getElementById("contador").innerHTML=
+    "Mi amor por ti comenzó hace...<br>"+dias+" días "+horas+" horas "+minutos+" minutos "+segundos+" segundos 💖";
+},1000);
+
+const btn=document.getElementById("btnSorpresa");
+const finalPantalla=document.getElementById("final");
+const mensajeElemento=document.getElementById("mensajeFinal");
+const propuesta=document.getElementById("propuesta");
+const btnSi=document.getElementById("btnSi");
+const fotoFinal=document.getElementById("fotoFinal");
+
+const mensajeTexto=mensajeElemento.innerHTML;
+mensajeElemento.innerHTML="";
+
+btn.addEventListener("click",()=>{
+    for(let i=0;i<20;i++){
+        let heart=document.createElement("div");
+        heart.innerHTML="💖";
+        heart.style.position="fixed";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.top="100vh";
+        heart.style.fontSize=(20+Math.random()*30)+"px";
+        heart.style.animation="subir 3s ease-out forwards";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),3000);
+    }
+
+    setTimeout(()=>{
+        finalPantalla.style.opacity="1";
+        finalPantalla.style.pointerEvents="auto";
+
+        let i=0;
+        function escribir(){
+            if(i<mensajeTexto.length){
+                mensajeElemento.innerHTML+=mensajeTexto.charAt(i);
+                i++;
+                setTimeout(escribir,15);
+            }else{
+                document.getElementById("siempre").style.opacity="1";
+                setTimeout(()=>{
+                    propuesta.style.opacity="1";
+                    propuesta.style.pointerEvents="auto";
+                },17000);
+            }
+        }
+        escribir();
+    },1500);
+});
+
+btnSi.addEventListener("click",()=>{
+    propuesta.style.opacity="0";
+    propuesta.style.pointerEvents="none";
+    setTimeout(()=>{
+        fotoFinal.style.opacity="1";
+        fotoFinal.style.pointerEvents="auto";
+    },1000);
+});
+</script>
+
+</body>
+</html>
